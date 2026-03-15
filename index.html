@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Luxe Estates — Premium real estate listings. Find your perfect home among thousands of curated properties across the country." />
+  <title>Luxe Estates — Find Your Perfect Home</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Site Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Page-level overrides & additions -->
+  <style>
+    /* ── Hero ── */
+    .hero {
+      min-height: 100dvh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=85');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.04);
+      transition: transform 8s cubic-bezier(0.45,0,0.55,1);
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg,
+        rgba(10,22,40,0.90) 0%,
+        rgba(10,22,40,0.62) 55%,
+        rgba(10,22,40,0.30) 100%);
+    }
+    .hero-overlay-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.012) 40px,
+        rgba(255,255,255,0.012) 80px
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: calc(74px + 5rem);
+      padding-bottom: 4rem;
+    }
+
+    /* ── Featured section ── */
+    .featured-listings { background: #F8F6F1; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 640px)  { .cards-grid { grid-template-columns: 1fr; } }
+
+    /* ── How it Works ── */
+    .how-it-works { background: #fff; }
+
+    /* ── Testimonials ── */
+    .testimonials-section { background: #F8F6F1; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2rem;
+    }
+    @media(max-width:900px){ .testi-grid{grid-template-columns:1fr 1fr;} }
+    @media(max-width:600px){ .testi-grid{grid-template-columns:1fr;} }
+    .testi-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid #EEECE6;
+      box-shadow: 0 4px 20px rgba(10,22,40,0.06);
+      transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s;
+    }
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(10,22,40,0.12); }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, #0A1628 0%, #162847 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content:'';
+      position:absolute;
+      top:-40%; right:-8%;
+      width:600px; height:600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 65%);
+      pointer-events:none;
+    }
+    .cta-section::after {
+      content:'';
+      position:absolute;
+      bottom:-50%; left:-4%;
+      width:400px; height:400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.09) 0%, transparent 65%);
+      pointer-events:none;
+    }
+
+    /* ── Property Card hover polish ── */
+    .property-card { cursor: pointer; }
+    .property-card .card-image img {
+      transition: transform .55s cubic-bezier(.16,1,.3,1);
+    }
+    .property-card:hover .card-image img { transform: scale(1.07); }
+
+    /* ── Scroll cue animation ── */
+    @keyframes scrollBounce {
+      0%,100%{ transform: translateX(-50%) translateY(0); }
+      50%    { transform: translateX(-50%) translateY(-10px); }
+    }
+    .hero-scroll-cue { animation: scrollBounce 2.2s ease-in-out infinite; }
+
+    /* ── Stats bar gold glow ── */
+    .stat-item:hover .stat-value { color: #DFC278; transition: color .3s; }
+
+    /* ── Section divider ── */
+    .wave-divider {
+      display:block;
+      width:100%;
+      overflow:hidden;
+      line-height:0;
+    }
+    .wave-divider svg { display:block; width:100%; }
+
+    /* Newsletter */
+    .newsletter-wrap {
+      display:flex;
+      gap:.75rem;
+      max-width:420px;
+    }
+    .newsletter-wrap input {
+      flex:1;
+      padding:.7rem 1rem;
+      background:rgba(255,255,255,.07);
+      border:1.5px solid rgba(255,255,255,.15);
+      border-radius:8px;
+      color:#fff;
+      font-size:.875rem;
+      font-family:'Inter',sans-serif;
+      outline:none;
+      transition:border-color .2s;
+    }
+    .newsletter-wrap input:focus { border-color:#C9A84C; }
+    .newsletter-wrap input::placeholder { color:rgba(255,255,255,.35); }
+  </style>
+</head>
+
+<body>
+
+<!-- ================================================================
+     HEADER / NAVIGATION
+================================================================ -->
+<header class="site-header site-header--transparent" id="site-header-el">
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="logo" aria-label="Luxe Estates home">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <span class="logo-text">Luxe<span class="logo-dot">.</span>Estates</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="index.html"    class="nav-link">Home</a>
+      <a href="listings.html" class="nav-link">Browse</a>
+
+      <!-- Dropdown: Buy / Rent -->
+      <div class="nav-dropdown">
+        <button class="nav-link" aria-haspopup="true" aria-expanded="false"
+                style="background:none;border:none;cursor:pointer;">
+          Properties
+          <svg width="11" height="7" viewBox="0 0 11 7" fill="none"
+               stroke="currentColor" stroke-width="2" style="margin-left:3px;">
+            <path d="M1 1l4.5 5L10 1"/>
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="listings.html?status=For+Sale" class="nav-dropdown-item" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            For Sale
+          </a>
+          <a href="listings.html?status=For+Rent" class="nav-dropdown-item" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/>
+            </svg>
+            For Rent
+          </a>
+          <a href="listings.html?type=Penthouse" class="nav-dropdown-item" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Luxury &amp; Penthouse
+          </a>
+          <a href="listings.html?type=House" class="nav-dropdown-item" role="menuitem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Family Homes
+          </a>
+        </div>
+      </div>
+
+      <a href="agent-portal.html" class="nav-link">List Property</a>
+      <a href="dashboard.html"    class="nav-link active">Dashboard</a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <!-- Saved listings -->
+      <a href="dashboard.html" class="header-icon-btn" aria-label="Saved listings"
+         title="Saved Listings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span class="badge" style="display:none;"></span>
+      </a>
+
+      <!-- Sign In -->
+      <button class="btn btn-ghost btn-sm btn-login" aria-label="Sign in"
+              data-auth-trigger="login">
+        Sign In
+      </button>
+
+      <!-- List Property CTA -->
+      <a href="agent-portal.html" class="btn btn-primary btn-sm"
+         style="display:none;" data-show-role="agent,admin">
+        My Portal
+      </a>
+      <a href="agent-portal.html" class="btn btn-primary btn-sm"
+         style="white-space:nowrap;">
+        List Property
+      </a>
+    </div>
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation"
+            aria-expanded="false" aria-controls="mobile-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+  <ul class="mobile-nav-list">
+    <li><a href="index.html"    class="mobile-nav-link active">Home</a></li>
+    <li><a href="listings.html" class="mobile-nav-link">Browse Properties</a></li>
+    <li><a href="listings.html?status=For+Sale" class="mobile-nav-link">For Sale</a></li>
+    <li><a href="listings.html?status=For+Rent" class="mobile-nav-link">For Rent</a></li>
+    <li><a href="agent-portal.html" class="mobile-nav-link">List a Property</a></li>
+    <li><a href="dashboard.html"    class="mobile-nav-link">Dashboard</a></li>
+  </ul>
+  <div class="mobile-nav-actions">
+    <button class="btn btn-ghost btn-login" data-auth-trigger="login"
+            style="flex:1;">Sign In</button>
+    <a href="agent-portal.html" class="btn btn-primary" style="flex:1;">
+      List Property
+    </a>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero" aria-label="Hero banner">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-pattern"></div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Kicker -->
+        <div class="hero-kicker">
+          <span class="hero-kicker-line"></span>
+          <span class="hero-kicker-text">Trusted by 5,000+ Buyers &amp; Sellers</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="hero-title">
+          Find Your <em>Perfect</em><br>
+          Place to Call Home
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-subtitle">
+          Discover curated luxury properties across the country —
+          from sun-drenched beachfront villas to city penthouses with
+          breathtaking skyline views.
+        </p>
+
+        <!-- Search Box -->
+        <div class="hero-search" id="hero-search-form">
+          <div class="search-box">
+
+            <!-- Tabs -->
+            <div class="search-box-tabs" role="tablist">
+              <button class="search-tab active" data-tab="buy" role="tab"
+                      aria-selected="true">Buy</button>
+              <button class="search-tab" data-tab="rent" role="tab"
+                      aria-selected="false">Rent</button>
+              <button class="search-tab" data-tab="sell" role="tab"
+                      aria-selected="false">Sell</button>
+            </div>
+
+            <!-- Fields -->
+            <form class="search-fields" action="listings.html" method="GET"
+                  id="hero-search-form-inner">
+              <!-- Location -->
+              <div class="search-field">
+                <label class="search-field-label" for="search-location">Location</label>
+                <input class="search-field-input" id="search-location"
+                       name="query" type="text"
+                       placeholder="City, neighbourhood, ZIP…"
+                       autocomplete="off" />
+              </div>
+
+              <!-- Property Type -->
+              <div class="search-field">
+                <label class="search-field-label" for="search-type">Property Type</label>
+                <select class="search-field-input" id="search-type" name="type">
+                  <option value="">Any type</option>
+                  <option value="House">House</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Condo">Condo</option>
+                  <option value="Townhouse">Townhouse</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Penthouse">Penthouse</option>
+                  <option value="Loft">Loft</option>
+                  <option value="Studio">Studio</option>
+                </select>
+              </div>
+
+              <!-- Price Range -->
+              <div class="search-field">
+                <label class="search-field-label" for="search-price">Max Price</label>
+                <select class="search-field-input" id="search-price" name="maxPrice">
+                  <option value="">Any price</option>
+                  <option value="500000">Up to $500K</option>
+                  <option value="1000000">Up to $1M</option>
+                  <option value="2000000">Up to $2M</option>
+                  <option value="5000000">Up to $5M</option>
+                  <option value="10000000">Up to $10M</option>
+                </select>
+              </div>
+
+              <!-- Bedrooms -->
+              <div class="search-field">
+                <label class="search-field-label" for="search-beds">Bedrooms</label>
+                <select class="search-field-input" id="search-beds" name="minBeds">
+                  <option value="">Any</option>
+                  <option value="1">1+</option>
+                  <option value="2">2+</option>
+                  <option value="3">3+</option>
+                  <option value="4">4+</option>
+                  <option value="5">5+</option>
+                </select>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="search-btn" aria-label="Search properties">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+                Search
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+        <!-- Hero quick stats -->
+        <div class="hero-stats" aria-label="Platform statistics">
+          <div>
+            <div class="hero-stat-value"
+                 data-target="10000" data-suffix="+"
+                 aria-label="10,000+ listings">10,000+</div>
+            <div class="hero-stat-label">Active Listings</div>
+          </div>
+          <div>
+            <div class="hero-stat-value"
+                 data-target="5000" data-suffix="+"
+                 aria-label="5,000+ happy buyers">5,000+</div>
+            <div class="hero-stat-label">Happy Buyers</div>
+          </div>
+          <div>
+            <div class="hero-stat-value"
+                 data-target="98" data-suffix="%"
+                 aria-label="98% satisfaction rate">98%</div>
+            <div class="hero-stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+
+      </div><!-- /.hero-inner -->
+    </div><!-- /.container -->
+  </div><!-- /.hero-content -->
+
+  <!-- Scroll cue -->
+  <div class="hero-scroll-cue" aria-hidden="true">
+    <div class="scroll-cue-line"></div>
+    <span>Scroll</span>
+  </div>
+
+</section>
+
+<!-- ================================================================
+     FEATURED LISTINGS
+================================================================ -->
+<section class="featured-listings section" id="featured" aria-label="Featured properties">
+  <div class="container">
+
+    <div class="section-header" style="display:flex;align-items:flex-end;
+         justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;">
+      <div>
+        <span class="section-label">Hand-Picked For You</span>
+        <h2 class="section-title">Featured <span>Properties</span></h2>
+        <p class="section-subtitle" style="margin-top:.75rem;">
+          Our agents have curated an exceptional selection of homes —
+          each one vetted for quality, location, and value.
+        </p>
+      </div>
+      <a href="listings.html" class="btn btn-secondary"
+         style="white-space:nowrap;flex-shrink:0;">
+        View All Listings
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" style="margin-left:4px;">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Cards Grid (populated dynamically from data.js) -->
+    <div class="cards-grid" id="featured-listings-container"></div>
+
+    <!-- Browse more CTA -->
+    <div style="text-align:center;margin-top:3.5rem;">
+      <a href="listings.html" class="btn btn-dark btn-lg">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" style="margin-right:6px;">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Browse All 10,000+ Properties
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     STATS BAR
+================================================================ -->
+<section class="stats-bar" aria-label="Platform statistics">
+  <div class="container">
+    <div class="stats-grid">
+
+      <div class="stat-item reveal">
+        <div class="stat-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="stat-value" data-target="10000" data-suffix="+">10,000+</div>
+        <div class="stat-label">Active Listings</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="stat-value" data-target="5000" data-suffix="+">5,000+</div>
+        <div class="stat-label">Happy Buyers</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="stat-value" data-target="48" data-suffix="hrs">48hrs</div>
+        <div class="stat-label">Avg. Response Time</div>
+      </div>
+
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div class="stat-value" data-target="98" data-suffix="%">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     HOW IT WORKS
+================================================================ -->
+<section class="how-it-works section" aria-label="How it works">
+  <div class="container">
+
+    <div class="section-header section-header--center reveal">
+      <span class="section-label">Simple &amp; Transparent</span>
+      <h2 class="section-title">How <span>It Works</span></h2>
+      <p class="section-subtitle" style="margin-top:.75rem;">
+        Whether you're buying your first home or listing a luxury estate,
+        our streamlined process makes every step feel effortless.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+
+      <!-- Step 1 -->
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number" aria-label="Step 1">01</div>
+        <h3 class="step-title">Search &amp; Discover</h3>
+        <p class="step-desc">
+          Use our powerful search tools to filter by location, price, property
+          type, and amenities. Save your favourites and set up instant alerts
+          so you never miss a new listing.
+        </p>
+        <div style="margin-top:1.5rem;">
+          <a href="listings.html" class="btn btn-sm btn-secondary">Start Searching</a>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number" aria-label="Step 2">02</div>
+        <h3 class="step-title">Connect with an Agent</h3>
+        <p class="step-desc">
+          Our verified luxury agents are available around the clock. Request a
+          private showing, ask questions, and negotiate with confidence — all
+          through our secure messaging platform.
+        </p>
+        <div style="margin-top:1.5rem;">
+          <a href="listings.html" class="btn btn-sm btn-secondary">Meet Our Agents</a>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-number" aria-label="Step 3">03</div>
+        <h3 class="step-title">Close with Confidence</h3>
+        <p class="step-desc">
+          From offer to keys, we guide you through every document, inspection,
+          and negotiation. Our end-to-end support means a seamless, stress-free
+          closing — every time.
+        </p>
+        <div style="margin-top:1.5rem;">
+          <a href="dashboard.html" class="btn btn-sm btn-secondary">Get Started</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     TESTIMONIALS
+================================================================ -->
+<section class="testimonials-section section" aria-label="Customer testimonials">
+  <div class="container">
+
+    <div class="section-header section-header--center reveal"
+         style="margin-bottom:3rem;">
+      <span class="section-label">Client Stories</span>
+      <h2 class="section-title">What Our <span>Clients Say</span></h2>
+      <p class="section-subtitle" style="margin-top:.75rem;">
+        Real experiences from buyers, sellers, and investors who found
+        their perfect property with Luxe Estates.
+      </p>
+    </div>
+
+    <div class="testi-grid">
+
+      <!-- Testimonial 1 -->
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testimonial-stars" aria-label="5 stars">
+          ★★★★★
+        </div>
+        <blockquote style="font-family:'Playfair Display',serif;
+             font-size:1.05rem;font-style:italic;color:#0A1628;
+             line-height:1.65;margin-bottom:1.5rem;">
+          "Working with Sophia at Luxe Estates was an extraordinary experience.
+          She understood exactly what we were looking for within weeks we were
+          signing contracts on our dream penthouse."
+        </blockquote>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+               alt="Caroline Ng" class="testimonial-avatar" loading="lazy" />
+          <div>
+            <div class="testimonial-name">Caroline &amp; David Ng</div>
+            <div class="testimonial-role">Homebuyers · San Francisco</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testimonial-stars" aria-label="5 stars">
+          ★★★★★
+        </div>
+        <blockquote style="font-family:'Playfair Display',serif;
+             font-size:1.05rem;font-style:italic;color:#0A1628;
+             line-height:1.65;margin-bottom:1.5rem;">
+          "Marcus has an incredible eye for value. He helped me acquire two
+          coastal properties that have already appreciated significantly.
+          I've recommended Luxe Estates to every investor I know."
+        </blockquote>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&q=80"
+               alt="Elliot Thornton" class="testimonial-avatar" loading="lazy" />
+          <div>
+            <div class="testimonial-name">Elliot Thornton</div>
+            <div class="testimonial-role">Property Investor · Los Angeles</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testimonial-stars" aria-label="5 stars">
+          ★★★★★
+        </div>
+        <blockquote style="font-family:'Playfair Display',serif;
+             font-size:1.05rem;font-style:italic;color:#0A1628;
+             line-height:1.65;margin-bottom:1.5rem;">
+          "As a first-time buyer I was terrified by the process. The Luxe
+          Estates team held my hand through every step. I'm now settled into
+          my dream Chicago townhouse and couldn't be happier."
+        </blockquote>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+               alt="Priya Mehta" class="testimonial-avatar" loading="lazy" />
+          <div>
+            <div class="testimonial-name">Priya Mehta</div>
+            <div class="testimonial-role">First-time Buyer · Chicago</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CTA BANNER — List Your Property
+================================================================ -->
+<section class="cta-section section" aria-label="List your property call to action">
+  <div class="container">
+    <div class="cta-inner" style="position:relative;z-index:1;">
+      <div>
+        <span class="section-label" style="color:rgba(201,168,76,0.85);">
+          For Sellers &amp; Agents
+        </span>
+        <h2 class="cta-title" style="margin-top:.5rem;">
+          Ready to List Your<br><span>Property Today?</span>
+        </h2>
+        <p class="cta-subtitle" style="max-width:520px;margin-top:.75rem;">
+          Join over 2,000 agents and private sellers who trust Luxe Estates
+          to showcase their homes to a qualified audience of serious buyers.
+          Set up your listing in under 10 minutes.
+        </p>
+        <!-- Features checklist -->
+        <ul style="margin-top:1.5rem;display:flex;flex-direction:column;
+             gap:.6rem;list-style:none;padding:0;">
+          <li style="display:flex;align-items:center;gap:.6rem;
+               font-size:.875rem;color:rgba(255,255,255,.75);">
+            <span style="width:20px;height:20px;border-radius:50%;
+                  background:rgba(201,168,76,.2);display:flex;align-items:center;
+                  justify-content:center;color:#C9A84C;font-size:11px;
+                  flex-shrink:0;">✓</span>
+            Free listing creation — no upfront fees
+          </li>
+          <li style="display:flex;align-items:center;gap:.6rem;
+               font-size:.875rem;color:rgba(255,255,255,.75);">
+            <span style="width:20px;height:20px;border-radius:50%;
+                  background:rgba(201,168,76,.2);display:flex;align-items:center;
+                  justify-content:center;color:#C9A84C;font-size:11px;
+                  flex-shrink:0;">✓</span>
+            Reach 50,000+ qualified buyers each month
+          </li>
+          <li style="display:flex;align-items:center;gap:.6rem;
+               font-size:.875rem;color:rgba(255,255,255,.75);">
+            <span style="width:20px;height:20px;border-radius:50%;
+                  background:rgba(201,168,76,.2);display:flex;align-items:center;
+                  justify-content:center;color:#C9A84C;font-size:11px;
+                  flex-shrink:0;">✓</span>
+            Full analytics dashboard — views, saves &amp; inquiries
+          </li>
+        </ul>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div style="display:flex;flex-direction:column;gap:1rem;
+           align-items:flex-start;flex-shrink:0;min-width:200px;">
+        <a href="agent-portal.html" class="btn btn-primary btn-lg"
+           style="width:100%;justify-content:center;">
+          List a Property
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5"
+               style="margin-left:6px;">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="listings.html" class="btn btn-ghost btn-lg"
+           style="width:100%;justify-content:center;">
+          Browse Properties
+        </a>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.35);
+             text-align:center;width:100%;margin-top:.25rem;">
+          No credit card required
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+
+    <div class="footer-top">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="margin-bottom:1.25rem;">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="logo-text">Luxe<span class="logo-dot">.</span>Estates</span>
+        </a>
+        <p class="footer-tagline">
+          The premium destination for luxury real estate. Connecting
+          discerning buyers with exceptional properties since 2019.
+        </p>
+
+        <!-- Newsletter -->
+        <div style="margin-top:1.5rem;">
+          <h4 style="color:rgba(255,255,255,.75);font-size:.8rem;
+               font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+               margin-bottom:.75rem;font-family:'Inter',sans-serif;">
+            Market Updates
+          </h4>
+          <div class="newsletter-wrap">
+            <input type="email" placeholder="Your email address"
+                   aria-label="Subscribe to newsletter" />
+            <button class="btn btn-primary btn-sm"
+                    aria-label="Subscribe">Subscribe</button>
+          </div>
+        </div>
+
+        <!-- Socials -->
+        <div class="social-links" style="margin-top:1.5rem;"
+             aria-label="Social media links">
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <!-- Twitter / X -->
+          <a href="#" class="social-link" aria-label="Twitter" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="social-link" aria-label="LinkedIn" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="social-link" aria-label="YouTube" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Properties -->
+      <div>
+        <h3 class="footer-nav-title">Properties</h3>
+        <ul class="footer-nav-list">
+          <li><a href="listings.html?status=For+Sale"   class="footer-nav-link">For Sale</a></li>
+          <li><a href="listings.html?status=For+Rent"   class="footer-nav-link">For Rent</a></li>
+          <li><a href="listings.html?type=Penthouse"    class="footer-nav-link">Luxury &amp; Penthouse</a></li>
+          <li><a href="listings.html?type=House"        class="footer-nav-link">Family Homes</a></li>
+          <li><a href="listings.html?type=Condo"        class="footer-nav-link">Condos &amp; Apartments</a></li>
+          <li><a href="listings.html?type=Villa"        class="footer-nav-link">Waterfront Villas</a></li>
+          <li><a href="listings.html"                   class="footer-nav-link">New Listings</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h3 class="footer-nav-title">Company</h3>
+        <ul class="footer-nav-list">
+          <li><a href="#" class="footer-nav-link">About Us</a></li>
+          <li><a href="#" class="footer-nav-link">Our Agents</a></li>
+          <li><a href="#" class="footer-nav-link">Careers</a></li>
+          <li><a href="#" class="footer-nav-link">Press &amp; Media</a></li>
+          <li><a href="#" class="footer-nav-link">Blog &amp; Market News</a></li>
+          <li><a href="#" class="footer-nav-link">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Account -->
+      <div>
+        <h3 class="footer-nav-title">Account</h3>
+        <ul class="footer-nav-list">
+          <li><a href="dashboard.html"    class="footer-nav-link">My Dashboard</a></li>
+          <li><a href="dashboard.html"    class="footer-nav-link">Saved Listings</a></li>
+          <li><a href="dashboard.html"    class="footer-nav-link">My Alerts</a></li>
+          <li><a href="agent-portal.html" class="footer-nav-link">Agent Portal</a></li>
+          <li><a href="admin.html"        class="footer-nav-link">Admin Panel</a></li>
+          <li>
+            <button class="footer-nav-link btn-login"
+                    data-auth-trigger="register"
+                    style="background:none;border:none;cursor:pointer;
+                           padding:0;font:inherit;text-align:left;">
+              Create Account
+            </button>
+          </li>
+        </ul>
+      </div>
+
+    </div><!-- /.footer-top -->
+
+    <!-- Footer bottom -->
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © 2025 Luxe Estates Realty, Inc. All rights reserved.
+      </p>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Accessibility</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ================================================================
+     AUTH MODAL (login / register)
+================================================================ -->
+<div class="modal-overlay auth-modal-overlay" id="auth-modal-overlay"
+     role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="modal" style="max-width:460px;">
+
+    <div class="modal-header">
+      <h2 class="modal-title" id="auth-modal-title">Welcome Back</h2>
+      <button class="modal-close" aria-label="Close sign-in dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Tab switcher -->
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-tab="login" role="tab"
+                aria-selected="true" id="auth-tab-login">Sign In</button>
+        <button class="auth-tab" data-tab="register" role="tab"
+                aria-selected="false" id="auth-tab-register">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN PANEL ── -->
+      <div id="login-panel">
+        <form id="login-form" novalidate>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input class="form-control" id="login-email" name="email"
+                   type="email" placeholder="you@example.com"
+                   autocomplete="email" required />
+          </div>
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-control" id="login-password" name="password"
+                   type="password" placeholder="Your password"
+                   autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg"
+                  style="width:100%;justify-content:center;">
+            Sign In
+          </button>
+          <!-- Demo credentials hint -->
+          <div style="margin-top:1.25rem;padding:1rem;background:#F8F6F1;
+               border-radius:10px;font-size:.78rem;color:#76706A;line-height:1.7;">
+            <strong style="color:#0A1628;display:block;margin-bottom:.25rem;">
+              Demo accounts:
+            </strong>
+            Buyer: jamie@example.com / buyer123<br>
+            Agent: sophia@luxeestates.com / agent123<br>
+            Admin: admin@luxeestates.com / admin2025
+          </div>
+        </form>
+      </div>
+
+      <!-- ── REGISTER PANEL ── -->
+      <div id="register-panel" style="display:none;">
+        <form id="register-form" novalidate>
+
+          <!-- Role selector -->
+          <div style="margin-bottom:1.25rem;">
+            <p class="form-label" style="margin-bottom:.6rem;">I am a…</p>
+            <div class="role-selector">
+              <div class="role-option selected" data-role="buyer" tabindex="0"
+                   role="radio" aria-checked="true">
+                <div class="role-icon">🏠</div>
+                <div class="role-label">Buyer</div>
+              </div>
+              <div class="role-option" data-role="agent" tabindex="0"
+                   role="radio" aria-checked="false">
+                <div class="role-icon">🤝</div>
+                <div class="role-label">Agent</div>
+              </div>
+              <div class="role-option" data-role="admin" tabindex="0"
+                   role="radio" aria-checked="false">
+                <div class="role-icon">⚙️</div>
+                <div class="role-label">Admin</div>
+              </div>
+            </div>
+            <input type="hidden" id="register-role" name="role" value="buyer" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;
+               gap:.75rem;margin-bottom:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="reg-first-name">First Name</label>
+              <input class="form-control" id="reg-first-name" name="firstName"
+                     type="text" placeholder="Jane" autocomplete="given-name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-last-name">Last Name</label>
+              <input class="form-control" id="reg-last-name" name="lastName"
+                     type="text" placeholder="Smith" autocomplete="family-name" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input class="form-control" id="reg-email" name="email"
+                   type="email" placeholder="you@example.com"
+                   autocomplete="email" required />
+          </div>
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label" for="reg-password">Password</label>
+            <input class="form-control" id="reg-password" name="password"
+                   type="password" placeholder="Min. 6 characters"
+                   autocomplete="new-password" required minlength="6" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg"
+                  style="width:100%;justify-content:center;">
+            Create Account
+          </button>
+        </form>
+      </div>
+
+    </div><!-- /.modal-body -->
+  </div>
+</div>
+
+<!-- ================================================================
+     TOAST CONTAINER
+================================================================ -->
+<div class="toast-container" id="toast-container" aria-live="polite"
+     aria-atomic="false"></div>
+
+<!-- ================================================================
+     SCRIPTS
+================================================================ -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  /* ── Hero background parallax & load ── */
+  (function () {
+    const heroBg = document.getElementById('hero-bg');
+    if (heroBg) {
+      const img = new Image();
+      img.onload = () => heroBg.classList.add('loaded');
+      img.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=85';
+
+      /* Subtle parallax on scroll */
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) {
+          heroBg.style.transform = `scale(1) translateY(${y * 0.28}px)`;
+        }
+      }, { passive: true });
+    }
+  })();
+
+  /* ── Header scroll behaviour ── */
+  (function () {
+    const header = document.querySelector('header');
+    if (!header) return;
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const scrolled = scrollY > 60;
+
+      header.classList.toggle('site-header--scrolled',     scrolled);
+      header.classList.toggle('site-header--transparent',  !scrolled);
+
+      /* Hide header on fast scroll down, reveal on scroll up */
+      if (scrollY > lastScroll + 8 && scrollY > 300) {
+        header.style.transform = 'translateY(-100%)';
+      } else if (scrollY < lastScroll - 4) {
+        header.style.transform = 'translateY(0)';
+      }
+      header.style.transition = 'transform .35s ease, background .4s ease, box-shadow .4s ease';
+      lastScroll = scrollY;
+    }, { passive: true });
+  })();
+
+  /* ── Search tab switching ── */
+  (function () {
+    const tabs    = document.querySelectorAll('.search-tab');
+    const priceEl = document.getElementById('search-price');
+
+    const rentOpts = [
+      ['', 'Any price'],
+      ['1500',  'Up to $1,500/mo'],
+      ['2500',  'Up to $2,500/mo'],
+      ['4000',  'Up to $4,000/mo'],
+      ['6000',  'Up to $6,000/mo'],
+      ['10000', 'Up to $10,000/mo'],
+    ];
+    const buyOpts = [
+      ['', 'Any price'],
+      ['500000',   'Up to $500K'],
+      ['1000000',  'Up to $1M'],
+      ['2000000',  'Up to $2M'],
+      ['5000000',  'Up to $5M'],
+      ['10000000', 'Up to $10M'],
+    ];
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected','true');
+
+        if (priceEl) {
+          const opts = tab.dataset.tab === 'rent' ? rentOpts : buyOpts;
+          priceEl.innerHTML = opts.map(([v,l]) =>
+            `<option value="${v}">${l}</option>`).join('');
+        }
+      });
+    });
+  })();
+
+  /* ── Scroll-reveal (fallback if app.js observer not ready) ── */
+  (function () {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+      return;
+    }
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  })();
+
+  /* ── Auth modal wiring (supplement app.js) ── */
+  (function () {
+    const overlay    = document.getElementById('auth-modal-overlay');
+    const closeBtn   = overlay?.querySelector('.modal-close');
+    const loginTab   = document.getElementById('auth-tab-login');
+    const registerTab= document.getElementById('auth-tab-register');
+    const loginPanel = document.getElementById('login-panel');
+    const regPanel   = document.getElementById('register-panel');
+    const modalTitle = document.getElementById('auth-modal-title');
+
+    function openModal(mode) {
+      if (!overlay) return;
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      switchTab(mode || 'login');
+    }
+
+    function closeModal() {
+      overlay?.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function switchTab(mode) {
+      const isLogin = mode === 'login';
+      if (loginTab)    loginTab.classList.toggle('active', isLogin);
+      if (registerTab) registerTab.classList.toggle('active', !isLogin);
+      if (loginPanel)  loginPanel.style.display  = isLogin ? '' : 'none';
+      if (regPanel)    regPanel.style.display     = isLogin ? 'none' : '';
+      if (modalTitle)  modalTitle.textContent     = isLogin ? 'Welcome Back' : 'Create Account';
+      loginTab?.setAttribute('aria-selected', isLogin);
+      registerTab?.setAttribute('aria-selected', !isLogin);
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    overlay?.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    loginTab?.addEventListener('click',    () => switchTab('login'));
+    registerTab?.addEventListener('click', () => switchTab('register'));
+
+    document.querySelectorAll('[data-auth-trigger]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        openModal(btn.dataset.authTrigger);
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    /* Role options */
+    document.querySelectorAll('.role-option').forEach(opt => {
+      const activate = () => {
+        document.querySelectorAll('.role-option').forEach(o => {
+          o.classList.remove('selected');
+          o.setAttribute('aria-checked','false');
+        });
+        opt.classList.add('selected');
+        opt.setAttribute('aria-checked','true');
+        const roleInput = document.getElementById('register-role');
+        if (roleInput) roleInput.value = opt.dataset.role;
+      };
+      opt.addEventListener('click', activate);
+      opt.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') activate(); });
+    });
+
+    /* Simple login submit */
+    document.getElementById('login-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email')?.value.trim();
+      const pass  = document.getElementById('login-password')?.value;
+      if (!email || !pass) return;
+
+      if (typeof LuxeData !== 'undefined') {
+        const user = LuxeData.Users.authenticate(email, pass);
+        if (!user) {
+          let err = this.querySelector('.form-error');
+          if (!err) {
+            err = document.createElement('div');
+            err.className = 'form-error';
+            err.style.cssText = 'color:#C0392B;background:#FDECEA;border-radius:8px;padding:.65rem 1rem;font-size:.85rem;margin-bottom:1rem;border-left:3px solid #C0392B;';
+            this.insertBefore(err, this.firstChild);
+          }
+          err.textContent = 'Invalid email or password. Try the demo credentials below.';
+          return;
+        }
+        LuxeData.Session.start(user);
+        closeModal();
+        /* Simple toast */
+        showSimpleToast('success', `Welcome back, ${user.firstName}!`);
+        setTimeout(() => {
+          window.location.href = user.role === 'admin' ? 'admin.html'
+                               : user.role === 'agent' ? 'agent-portal.html'
+                               : 'dashboard.html';
+        }, 900);
+      }
+    });
+  })();
+
+  /* ── Favourite buttons ── */
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('.btn-favorite');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (typeof LuxeData === 'undefined') return;
+    const session = LuxeData.Session.get();
+    if (!session) {
+      document.querySelector('[data-auth-trigger="login"]')?.click();
+      return;
+    }
+    const id = btn.dataset.listingId;
+    if (!id) return;
+
+    const isFaved = LuxeData.Favorites.toggle(session.id, id);
+    btn.classList.toggle('active', isFaved);
+    const svg = btn.querySelector('svg');
+    if (svg) svg.setAttribute('fill', isFaved ? 'var(--error)' : 'none');
+    if (svg) svg.setAttribute('stroke', isFaved ? 'var(--error)' : 'currentColor');
+
+    showSimpleToast(isFaved ? 'success' : 'info',
+      isFaved ? 'Saved to favourites' : 'Removed from favourites');
+  });
+
+  /* ── Minimal toast (self-contained, no app.js dependency) ── */
+  function showSimpleToast(type, title) {
+    const c = document.getElementById('toast-container');
+    if (!c) return;
+    const colours = { success:'#2D7A4F', error:'#C0392B', info:'#1A5F8A', warning:'#B5821A' };
+    const icons   = { success:'✓', error:'✕', info:'ℹ', warning:'⚠' };
+    const t = document.createElement('div');
+    t.style.cssText = `
+      display:flex;align-items:center;gap:.75rem;
+      padding:.85rem 1.1rem;background:#fff;border-radius:12px;
+      box-shadow:0 8px 32px rgba(10,22,40,0.15);
+      border-left:4px solid ${colours[type]||colours.info};
+      min-width:240px;animation:slideInRight .3s ease forwards;
+      font-family:'Inter',sans-serif;
+    `;
+    t.innerHTML = `
+      <span style="width:28px;height:28px;border-radius:50%;display:flex;
+            align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+            background:${colours[type]}20;color:${colours[type]};">${icons[type]}</span>
+      <span style="font-size:.85rem;font-weight:600;color:#0A1628;">${title}</span>
+    `;
+    c.appendChild(t);
+    setTimeout(() => {
+      t.style.animation = 'slideOutRight .3s ease forwards';
+      setTimeout(() => t.remove(), 320);
+    }, 3200);
+  }
+</script>
+
+</body>
+</html>

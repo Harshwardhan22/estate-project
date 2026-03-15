@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Meridian Penthouse — 4 bed, 4.5 bath, 3,002 sqft luxury penthouse in San Francisco's Financial District. Private rooftop terrace, panoramic Bay views. $4,750,000." />
+  <title>The Meridian Penthouse — Luxe Estates</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* ── Reset & base ── */
+    body { background: #F8F6F1; }
+    .page-body { padding-top: var(--header-height); }
+
+    /* ── Gallery ── */
+    .gallery-section { background: #0A1628; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.72fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 4px;
+      max-height: 564px;
+    }
+    .gallery-main {
+      grid-row: 1 / 3;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .gallery-thumb {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .gallery-main img,
+    .gallery-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+    .gallery-main:hover img,
+    .gallery-thumb:hover img { transform: scale(1.05); }
+
+    .gallery-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,22,40,.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .gallery-thumb:hover .gallery-thumb-overlay { opacity: 1; }
+
+    .gallery-show-all {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px);
+      border: none;
+      border-radius: 8px;
+      padding: .55rem 1.1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #0A1628;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      transition: all .2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .gallery-show-all:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(10,22,40,.2); }
+
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 140px;
+        max-height: none;
+      }
+      .gallery-main { grid-column: 1 / 3; grid-row: 1; }
+      .gallery-thumb:nth-child(3) { display: none; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: 240px; }
+      .gallery-thumb { display: none; }
+    }
+
+    /* ── Content layout ── */
+    .property-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 2.5rem;
+      align-items: start;
+      padding: 2.5rem 0 5rem;
+    }
+    @media (max-width: 1080px) { .property-layout { grid-template-columns: 1fr; } }
+
+    /* ── Property header ── */
+    .prop-header { margin-bottom: 2rem; }
+
+    .prop-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .78rem;
+      color: #9D9789;
+      margin-bottom: 1.1rem;
+    }
+    .prop-breadcrumb a { color: #9D9789; transition: color .15s; }
+    .prop-breadcrumb a:hover { color: #C9A84C; }
+    .prop-breadcrumb span { color: #C4BFB1; }
+
+    .prop-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .prop-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: #0A1628;
+      letter-spacing: -.025em;
+      line-height: 1.1;
+    }
+    .prop-price {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: #0A1628;
+      letter-spacing: -.02em;
+      white-space: nowrap;
+    }
+    .prop-price-psf {
+      font-family: 'Inter', sans-serif;
+      font-size: .8rem;
+      font-weight: 400;
+      color: #9D9789;
+      margin-top: .15rem;
+      text-align: right;
+    }
+
+    .prop-address {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .9rem;
+      color: #76706A;
+      margin-top: .55rem;
+    }
+    .prop-address svg { color: #C9A84C; flex-shrink: 0; }
+
+    /* Badge row */
+    .prop-badge-row {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: .9rem;
+    }
+    .pbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .3rem .75rem;
+      border-radius: 99px;
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .pbadge-gold   { background: #C9A84C;   color: #0A1628; }
+    .pbadge-navy   { background: #0A1628;   color: #fff; }
+    .pbadge-green  { background: #E8F5EE;   color: #2D7A4F; }
+    .pbadge-muted  { background: #F5F4F0;   color: #76706A; border: 1px solid #EEECE6; }
+
+    /* ── Key stats strip ── */
+    .prop-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: #EEECE6;
+      border: 1px solid #EEECE6;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 600px) { .prop-stats-strip { grid-template-columns: repeat(3, 1fr); } }
+
+    .prop-stat {
+      background: #fff;
+      padding: 1rem .75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .3rem;
+      transition: background .15s;
+    }
+    .prop-stat:hover { background: #FAFAF8; }
+    .prop-stat-icon { color: #C9A84C; }
+    .prop-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0A1628;
+      line-height: 1;
+    }
+    .prop-stat-label {
+      font-size: .7rem;
+      font-weight: 500;
+      color: #9D9789;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Tabs ── */
+    .prop-tabs-nav {
+      display: flex;
+      border-bottom: 2px solid #EEECE6;
+      margin-bottom: 2rem;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .prop-tabs-nav::-webkit-scrollbar { display: none; }
+
+    .prop-tab-btn {
+      padding: .75rem 1.4rem;
+      font-size: .83rem;
+      font-weight: 600;
+      color: #9D9789;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      transition: color .15s;
+    }
+    .prop-tab-btn:hover { color: #0A1628; }
+    .prop-tab-btn.active {
+      color: #0A1628;
+      border-bottom-color: #C9A84C;
+    }
+
+    .prop-tab-panel { display: none; }
+    .prop-tab-panel.active { display: block; }
+
+    /* ── Overview ── */
+    .prop-description {
+      font-size: 1rem;
+      color: #524E4A;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+    .prop-description p + p { margin-top: 1rem; }
+
+    .prop-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 600px) { .prop-highlights { grid-template-columns: 1fr; } }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: .9rem 1rem;
+      background: #fff;
+      border: 1px solid #EEECE6;
+      border-radius: 12px;
+      font-size: .85rem;
+      color: #524E4A;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .highlight-item:hover { border-color: rgba(201,168,76,.4); box-shadow: 0 4px 16px rgba(10,22,40,.06); }
+    .hi-icon {
+      width: 34px; height: 34px;
+      background: rgba(201,168,76,.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #C9A84C;
+      flex-shrink: 0;
+    }
+    .hi-label { font-weight: 600; color: #0A1628; font-size: .83rem; margin-bottom: .1rem; }
+    .hi-value { color: #76706A; font-size: .8rem; }
+
+    /* Property details table */
+    .prop-details-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #EEECE6;
+    }
+    .prop-details-table tr:nth-child(even) td { background: #FAFAF8; }
+    .prop-details-table tr:nth-child(odd)  td { background: #fff; }
+    .prop-details-table td {
+      padding: .75rem 1rem;
+      font-size: .85rem;
+      vertical-align: middle;
+      border-bottom: 1px solid #F5F4F0;
+    }
+    .prop-details-table tr:last-child td { border-bottom: none; }
+    .prop-details-table td:first-child {
+      font-weight: 600;
+      color: #0A1628;
+      width: 40%;
+    }
+    .prop-details-table td:last-child { color: #524E4A; }
+
+    /* ── Features & Amenities ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .55rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 540px) { .features-grid { grid-template-columns: 1fr; } }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .75rem 1rem;
+      background: #fff;
+      border: 1px solid #EEECE6;
+      border-radius: 10px;
+      font-size: .85rem;
+      color: #524E4A;
+      transition: all .15s;
+    }
+    .feature-item:hover { border-color: rgba(201,168,76,.4); background: #FAFAF8; }
+    .feature-item svg { color: #C9A84C; flex-shrink: 0; }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .75rem;
+    }
+    @media (max-width: 600px) { .amenities-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .amenity-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      padding: 1.1rem .75rem;
+      background: #fff;
+      border: 1.5px solid #EEECE6;
+      border-radius: 14px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #0A1628;
+      text-align: center;
+      transition: all .2s;
+    }
+    .amenity-card.has { border-color: rgba(201,168,76,.4); }
+    .amenity-card.has .amenity-icon { background: rgba(201,168,76,.12); color: #C9A84C; }
+    .amenity-card:not(.has) { opacity: .5; }
+    .amenity-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: #F5F4F0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Floor Plan ── */
+    .floorplan-img {
+      width: 100%;
+      max-width: 680px;
+      border-radius: 16px;
+      border: 1px solid #EEECE6;
+      display: block;
+      margin: 0 auto 1.5rem;
+    }
+    .floorplan-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: center;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .8rem;
+      color: #76706A;
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ── Neighbourhood ── */
+    .neighbourhood-map-placeholder {
+      width: 100%;
+      height: 260px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #e4e9e0 0%, #d4ddd0 100%);
+      border: 1px solid #EEECE6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.75rem;
+    }
+    .neighbourhood-map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .nbh-scores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 500px) { .nbh-scores { grid-template-columns: 1fr 1fr; } }
+
+    .score-card {
+      background: #fff;
+      border: 1px solid #EEECE6;
+      border-radius: 14px;
+      padding: 1.1rem;
+      text-align: center;
+    }
+    .score-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0A1628;
+      line-height: 1;
+      margin-bottom: .25rem;
+    }
+    .score-value span { font-size: 1rem; color: #C9A84C; }
+    .score-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #9D9789; }
+
+    /* Score bar */
+    .score-bar-wrap { margin-top: .6rem; }
+    .score-bar-track {
+      height: 4px;
+      background: #EEECE6;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(to right, #A8832A, #C9A84C);
+    }
+
+    /* ── Sidebar ── */
+    .prop-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .sidebar-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid #EEECE6;
+      box-shadow: 0 4px 20px rgba(10,22,40,.06);
+      overflow: hidden;
+    }
+
+    /* Agent card */
+    .agent-header {
+      background: linear-gradient(135deg, #0A1628 0%, #162847 100%);
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .agent-header::before {
+      content: '';
+      position: absolute;
+      top: -30%; right: -10%;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(201,168,76,.2) 0%, transparent 65%);
+    }
+    .agent-ava-wrap {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto .9rem;
+    }
+    .agent-ava {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #C9A84C;
+    }
+    .agent-online {
+      position: absolute;
+      bottom: 3px; right: 3px;
+      width: 14px; height: 14px;
+      background: #2D7A4F;
+      border-radius: 50%;
+      border: 2.5px solid #0A1628;
+    }
+    .agent-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .2rem;
+    }
+    .agent-title { font-size: .78rem; color: rgba(255,255,255,.60); margin-bottom: .6rem; }
+    .agent-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 99px;
+      padding: .25rem .75rem;
+      font-size: .78rem;
+      color: #DFC278;
+    }
+
+    .agent-body { padding: 1.25rem; }
+    .agent-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #EEECE6;
+      border: 1px solid #EEECE6;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .agent-stat {
+      background: #FAFAF8;
+      padding: .75rem .5rem;
+      text-align: center;
+    }
+    .agent-stat-val {
+      font-weight: 700;
+      font-size: .95rem;
+      color: #0A1628;
+      line-height: 1;
+    }
+    .agent-stat-lbl {
+      font-size: .68rem;
+      color: #9D9789;
+      margin-top: .2rem;
+      letter-spacing: .04em;
+    }
+
+    .agent-contact-btns { display: flex; flex-direction: column; gap: .6rem; }
+    .agent-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .75rem;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      transition: all .2s;
+    }
+    .agent-btn-primary {
+      background: linear-gradient(135deg, #C9A84C 0%, #A8832A 100%);
+      color: #0A1628;
+      box-shadow: 0 4px 14px rgba(201,168,76,.3);
+    }
+    .agent-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.4); }
+    .agent-btn-outline {
+      background: #fff;
+      color: #0A1628;
+      border: 1.5px solid #EEECE6;
+    }
+    .agent-btn-outline:hover { border-color: #0A1628; background: #F8F6F1; }
+    .agent-btn-phone {
+      background: #F8F6F1;
+      color: #0A1628;
+    }
+    .agent-btn-phone:hover { background: #EEECE6; }
+
+    /* Schedule form */
+    .schedule-form { padding: 1.25rem; }
+    .schedule-form h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #0A1628;
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+    .schedule-form .form-group { margin-bottom: .75rem; }
+    .schedule-form label {
+      display: block;
+      font-size: .73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #9D9789;
+      margin-bottom: .3rem;
+    }
+    .schedule-form input,
+    .schedule-form select,
+    .schedule-form textarea {
+      width: 100%;
+      padding: .65rem .9rem;
+      border: 1.5px solid #EEECE6;
+      border-radius: 9px;
+      font-size: .85rem;
+      font-family: 'Inter', sans-serif;
+      color: #0A1628;
+      background: #FAFAF8;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .schedule-form input:focus,
+    .schedule-form select:focus,
+    .schedule-form textarea:focus {
+      border-color: #C9A84C;
+      box-shadow: 0 0 0 3px rgba(201,168,76,.15);
+      background: #fff;
+    }
+    .schedule-form textarea { resize: none; height: 80px; }
+    .schedule-form select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239D9789' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right .75rem center;
+      cursor: pointer;
+    }
+    .date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+
+    /* Price summary box */
+    .price-box { padding: 1.25rem; }
+    .price-box h3 {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #9D9789;
+      margin-bottom: 1rem;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .55rem 0;
+      border-bottom: 1px solid #F5F4F0;
+      font-size: .85rem;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-row-label { color: #76706A; }
+    .price-row-value { font-weight: 600; color: #0A1628; }
+    .price-row-value.gold { color: #A8832A; }
+    .price-row-value.total {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #0A1628;
+    }
+
+    /* ── Similar listings ── */
+    .similar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .similar-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .similar-grid { grid-template-columns: 1fr; } }
+
+    .sim-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #F5F4F0;
+      box-shadow: 0 4px 16px rgba(10,22,40,.06);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s;
+    }
+    .sim-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(10,22,40,.12); }
+    .sim-card img {
+      width: 100%; aspect-ratio: 16/10; object-fit: cover;
+      transition: transform .5s cubic-bezier(.16,1,.3,1);
+    }
+    .sim-card:hover img { transform: scale(1.05); }
+    .sim-card-body { padding: 1rem; }
+    .sim-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0A1628;
+      margin-bottom: .2rem;
+    }
+    .sim-title { font-size: .88rem; font-weight: 600; color: #0A1628; margin-bottom: .2rem; }
+    .sim-loc { font-size: .78rem; color: #9D9789; margin-bottom: .75rem; }
+    .sim-stats {
+      display: flex; gap: 1rem;
+      font-size: .78rem; color: #76706A;
+    }
+    .sim-stat { display: flex; align-items: center; gap: .25rem; }
+    .sim-stat svg { color: #C9A84C; }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(10,22,40,.96);
+      z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      border-radius: 8px;
+      object-fit: contain;
+      user-select: none;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      background: rgba(255,255,255,.10);
+      border: none; cursor: pointer;
+      border-radius: 50%;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px;
+      transition: background .2s;
+    }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,.20); }
+    .lb-close { top: 1.5rem; right: 1.5rem; }
+    .lb-prev  { left: 1.5rem; top: 50%; transform: translateY(-50%); }
+    .lb-next  { right: 1.5rem; top: 50%; transform: translateY(-50%); }
+    .lb-counter {
+      position: absolute;
+      bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.5);
+      font-size: .85rem; font-family: 'Inter', sans-serif;
+    }
+
+    /* ── Reveal ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1); }
+    .reveal.revealed { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .08s; }
+    .reveal-delay-2 { transition-delay: .16s; }
+    .reveal-delay-3 { transition-delay: .24s; }
+
+    /* ── Misc ── */
+    .section-divider {
+      border: none;
+      height: 1px;
+      background: #EEECE6;
+      margin: 2.5rem 0;
+    }
+    .sticky-sidebar {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+    @media (max-width: 1080px) { .sticky-sidebar { position: static; } }
+
+    /* share/save bar */
+    .prop-action-bar {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 1rem;
+    }
+    .prop-action-btn {
+      display: flex; align-items: center; gap: .4rem;
+      padding: .55rem 1rem;
+      border: 1.5px solid #EEECE6;
+      border-radius: 8px;
+      font-size: .8rem; font-weight: 600;
+      color: #524E4A;
+      background: #fff;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all .15s;
+    }
+    .prop-action-btn:hover { border-color: #C9A84C; color: #0A1628; background: #FAFAF8; }
+    .prop-action-btn.active { background: #FDECEA; border-color: #C0392B; color: #C0392B; }
+    .prop-action-btn svg { color: inherit; }
+  </style>
+</head>
+
+<body class="page-body">
+
+<!-- ================================================================
+     HEADER
+================================================================ -->
+<header class="site-header site-header--light" id="site-header-el">
+  <div class="header-inner">
+
+    <a href="index.html" class="logo" aria-label="Luxe Estates home">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <span class="logo-text" style="color:#0A1628;">Luxe<span class="logo-dot">.</span>Estates</span>
+    </a>
+
+    <nav class="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="index.html"    class="nav-link" style="color:#0A1628;">Home</a>
+      <a href="listings.html" class="nav-link" style="color:#0A1628;">Browse</a>
+      <div class="nav-dropdown">
+        <button class="nav-link" style="background:none;border:none;cursor:pointer;color:#0A1628;">
+          Properties
+          <svg width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:3px;"><path d="M1 1l4.5 5L10 1"/></svg>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="listings.html?status=For+Sale" class="nav-dropdown-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            For Sale
+          </a>
+          <a href="listings.html?status=For+Rent" class="nav-dropdown-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/></svg>
+            For Rent
+          </a>
+          <a href="listings.html?type=Penthouse" class="nav-dropdown-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Luxury &amp; Penthouse
+          </a>
+        </div>
+      </div>
+      <a href="agent-portal.html" class="nav-link" style="color:#0A1628;">List Property</a>
+      <a href="dashboard.html"    class="nav-link" style="color:#0A1628;">Dashboard</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="dashboard.html" class="header-icon-btn" style="color:#0A1628;" aria-label="Saved listings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </a>
+      <button class="btn btn-secondary btn-sm btn-login" data-auth-trigger="login">Sign In</button>
+      <a href="agent-portal.html" class="btn btn-primary btn-sm">List Property</a>
+    </div>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+  <ul class="mobile-nav-list">
+    <li><a href="index.html"    class="mobile-nav-link">Home</a></li>
+    <li><a href="listings.html" class="mobile-nav-link">Browse Properties</a></li>
+    <li><a href="dashboard.html"    class="mobile-nav-link">Dashboard</a></li>
+    <li><a href="agent-portal.html" class="mobile-nav-link">List a Property</a></li>
+  </ul>
+  <div class="mobile-nav-actions">
+    <button class="btn btn-ghost btn-login" data-auth-trigger="login" style="flex:1;">Sign In</button>
+    <a href="agent-portal.html" class="btn btn-primary" style="flex:1;">List Property</a>
+  </div>
+</nav>
+
+<!-- ================================================================
+     PHOTO GALLERY
+================================================================ -->
+<section class="gallery-section" aria-label="Property photo gallery">
+  <div class="gallery-grid" id="gallery-grid">
+
+    <!-- Main large image -->
+    <div class="gallery-main" onclick="openLightbox(0)" role="button"
+         tabindex="0" aria-label="View full gallery, image 1">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=85"
+           alt="The Meridian Penthouse — panoramic San Francisco Bay view from living room"
+           loading="eager" />
+    </div>
+
+    <!-- Thumb 1 -->
+    <div class="gallery-thumb" onclick="openLightbox(1)" role="button"
+         tabindex="0" aria-label="View gallery image 2">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80"
+           alt="Penthouse open-plan living and dining area" loading="lazy" />
+      <div class="gallery-thumb-overlay">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Thumb 2 -->
+    <div class="gallery-thumb" onclick="openLightbox(2)" role="button"
+         tabindex="0" aria-label="View gallery image 3 of 5" style="position:relative;">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
+           alt="Master suite with spa bath and bay views" loading="lazy" />
+      <div class="gallery-thumb-overlay">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
+      </div>
+      <!-- Show all button -->
+      <button class="gallery-show-all" onclick="event.stopPropagation();openLightbox(2)"
+              aria-label="View all 5 photos">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        View all 5 photos
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================================================================
+     PROPERTY CONTENT
+================================================================ -->
+<main id="main-content">
+  <div class="container">
+    <div class="property-layout">
+
+      <!-- ── LEFT: Main content ── -->
+      <div>
+
+        <!-- Breadcrumb & title -->
+        <div class="prop-header reveal">
+
+          <nav class="prop-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">›</span>
+            <a href="listings.html">Browse</a>
+            <span aria-hidden="true">›</span>
+            <a href="listings.html?type=Penthouse">Penthouse</a>
+            <span aria-hidden="true">›</span>
+            <span style="color:#0A1628;font-weight:500;">The Meridian Penthouse</span>
+          </nav>
+
+          <div class="prop-title-row">
+            <div>
+              <h1 class="prop-title">The Meridian Penthouse</h1>
+              <div class="prop-address" aria-label="Property address">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                1 Harbour View Tower, Financial District, San Francisco, CA 94105
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div class="prop-price" aria-label="Asking price $4,750,000">$4,750,000</div>
+              <div class="prop-price-psf">$1,582 / sqft</div>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="prop-badge-row" aria-label="Property tags">
+            <span class="pbadge pbadge-gold">For Sale</span>
+            <span class="pbadge pbadge-navy">Penthouse</span>
+            <span class="pbadge pbadge-green">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              Active
+            </span>
+            <span class="pbadge pbadge-muted">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              1,482 views
+            </span>
+            <span class="pbadge pbadge-muted">Listed Nov 5, 2024</span>
+          </div>
+
+          <!-- Action bar -->
+          <div class="prop-action-bar" role="toolbar" aria-label="Property actions">
+            <button class="prop-action-btn" id="save-btn" aria-label="Save property"
+                    onclick="this.classList.toggle('active');this.innerHTML=this.classList.contains('active')?'<svg width=\'14\' height=\'14\' viewBox=\'0 0 24 24\' fill=\'#C0392B\' stroke=\'#C0392B\' stroke-width=\'2\'><path d=\'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\'/></svg> Saved':'<svg width=\'14\' height=\'14\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\'><path d=\'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\'/></svg> Save'">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              Save
+            </button>
+            <button class="prop-action-btn" aria-label="Share property"
+                    onclick="navigator.share ? navigator.share({title:'The Meridian Penthouse',url:window.location.href}) : alert('Link copied!')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              Share
+            </button>
+            <button class="prop-action-btn" aria-label="Print property details"
+                    onclick="window.print()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Print
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Key stats strip -->
+        <div class="prop-stats-strip reveal reveal-delay-1" role="list"
+             aria-label="Property key statistics">
+          <div class="prop-stat" role="listitem">
+            <span class="prop-stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </span>
+            <span class="prop-stat-value">4</span>
+            <span class="prop-stat-label">Bedrooms</span>
+          </div>
+          <div class="prop-stat" role="listitem">
+            <span class="prop-stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8">
+                <path d="M4 12h16M4 12a8 8 0 0 0 16 0M4 12V8a4 4 0 0 1 8 0M20 12v1a8 8 0 0 1-16 0v-1"/>
+              </svg>
+            </span>
+            <span class="prop-stat-value">4.5</span>
+            <span class="prop-stat-label">Bathrooms</span>
+          </div>
+          <div class="prop-stat" role="listitem">
+            <span class="prop-stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18M9 21V9"/>
+              </svg>
+            </span>
+            <span class="prop-stat-value">3,002</span>
+            <span class="prop-stat-label">Square Feet</span>
+          </div>
+          <div class="prop-stat" role="listitem">
+            <span class="prop-stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="3" width="15" height="13"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+            </span>
+            <span class="prop-stat-value">2</span>
+            <span class="prop-stat-label">Garage</span>
+          </div>
+          <div class="prop-stat" role="listitem">
+            <span class="prop-stat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span class="prop-stat-value">2020</span>
+            <span class="prop-stat-label">Year Built</span>
+          </div>
+        </div>
+
+        <!-- ── TABS ── -->
+        <nav class="prop-tabs-nav reveal" role="tablist" aria-label="Property information tabs">
+          <button class="prop-tab-btn active" data-tab="overview"
+                  role="tab" aria-selected="true"  aria-controls="tab-overview">Overview</button>
+          <button class="prop-tab-btn"        data-tab="features"
+                  role="tab" aria-selected="false" aria-controls="tab-features">Features &amp; Amenities</button>
+          <button class="prop-tab-btn"        data-tab="floorplan"
+                  role="tab" aria-selected="false" aria-controls="tab-floorplan">Floor Plan</button>
+          <button class="prop-tab-btn"        data-tab="neighbourhood"
+                  role="tab" aria-selected="false" aria-controls="tab-neighbourhood">Neighbourhood</button>
+        </nav>
+
+        <!-- ── Tab: Overview ── -->
+        <div class="prop-tab-panel active" id="tab-overview" role="tabpanel"
+             aria-labelledby="tab-btn-overview">
+
+          <div class="prop-description">
+            <p>Perched atop Harbour View Tower, <strong>The Meridian Penthouse</strong> redefines luxury urban living in the heart of San Francisco. Floor-to-ceiling glass walls reveal a panoramic sweep of the Bay, the Golden Gate Bridge, and the city skyline — a composition that changes with every hour of the day, from the amber blush of sunrise to the blaze of city lights at midnight.</p>
+            <p>Designed by award-winning firm <em>Studio Kelley</em>, the interiors marry raw poured concrete with hand-selected white oak millwork and brushed-bronze fixtures throughout. The great room occupies over 1,200 sq ft of uninterrupted space, anchored by a sculptural custom fireplace and framed by a 28-foot glazed wall that opens entirely to a private terrace.</p>
+            <p>A chef's kitchen appointed with Sub-Zero refrigeration, dual Wolf ranges, and a Calacatta marble island serves equally as an entertainer's stage and a culinary workshop. The primary suite is a sanctuary unto itself — a spa bath featuring a Japanese soaking tub, a rainfall shower, and heated Venetian marble floors — all oriented to face the Bay.</p>
+          </div>
+
+          <!-- Highlights grid -->
+          <div class="prop-highlights">
+            <div class="highlight-item">
+              <div class="hi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <div>
+                <div class="hi-label">Property Type</div>
+                <div class="hi-value">Penthouse — Top Floor</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <div class="hi-label">HOA Fees</div>
+                <div class="hi-value">$3,200 / month</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="hi-label">Security</div>
+                <div class="hi-value">24/7 Concierge &amp; Doorman</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <div class="hi-label">Smart Home</div>
+                <div class="hi-value">Crestron Automation System</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </div>
+              <div>
+                <div class="hi-label">Outdoor Space</div>
+                <div class="hi-value">Private Rooftop Terrace (800 sqft)</div>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="hi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <div>
+                <div class="hi-label">Wine Cellar</div>
+                <div class="hi-value">Temperature-Controlled, 200-Bottle</div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <!-- Property details table -->
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
+                     color:#0A1628;margin-bottom:1rem;">Property Details</h2>
+          <table class="prop-details-table" aria-label="Full property details">
+            <tbody>
+              <tr><td>MLS Number</td><td>SF-2024-019482</td></tr>
+              <tr><td>Property Type</td><td>Penthouse Condominium</td></tr>
+              <tr><td>Status</td><td><span style="color:#2D7A4F;font-weight:600;">Active — For Sale</span></td></tr>
+              <tr><td>Listed Date</td><td>November 5, 2024</td></tr>
+              <tr><td>Bedrooms</td><td>4 (3 en-suite)</td></tr>
+              <tr><td>Bathrooms</td><td>4 full + 1 powder room</td></tr>
+              <tr><td>Interior Area</td><td>3,002 sq ft</td></tr>
+              <tr><td>Terrace / Outdoor</td><td>800 sq ft private rooftop</td></tr>
+              <tr><td>Floor</td><td>Penthouse Level (42nd Floor)</td></tr>
+              <tr><td>Year Built</td><td>2020</td></tr>
+              <tr><td>Garage / Parking</td><td>2 dedicated valet spaces</td></tr>
+              <tr><td>Storage</td><td>Private storage unit (180 sq ft)</td></tr>
+              <tr><td>HOA Fees</td><td>$3,200 / month</td></tr>
+              <tr><td>Property Tax (est.)</td><td>$58,400 / year</td></tr>
+              <tr><td>Heating / Cooling</td><td>Radiant floor heat + Central A/C</td></tr>
+              <tr><td>Architect</td><td>Studio Kelley, San Francisco</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ── Tab: Features & Amenities ── -->
+        <div class="prop-tab-panel" id="tab-features" role="tabpanel">
+
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
+                     color:#0A1628;margin-bottom:1.25rem;">Interior Features</h2>
+          <div class="features-grid">
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Private rooftop terrace (800 sq ft)
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Panoramic Bay &amp; Golden Gate Bridge views
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Chef's kitchen — Sub-Zero &amp; dual Wolf ranges
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Temperature-controlled wine cellar (200-bottle)
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Crestron whole-home automation
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Private elevator access to penthouse
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Heated Venetian marble floors throughout
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Spa bath — Japanese soaking tub &amp; rainfall shower
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Hand-selected white oak millwork throughout
+            </div>
+            <div class="feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Smart home theatre (8K projection)
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
+                     color:#0A1628;margin-bottom:1.25rem;">Building Amenities</h2>
+          <div class="amenities-grid">
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12h16M4 12a8 8 0 0 1 16 0M4 12a8 8 0 0 0 16 0M4 12V8"/>
+                </svg>
+              </div>
+              Pool
+            </div>
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              Fitness Centre
+            </div>
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              Secure Parking
+            </div>
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              24/7 Security
+            </div>
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                </svg>
+              </div>
+              Elevator
+            </div>
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+              </div>
+              Rooftop
+            </div>
+            <div class="amenity-card">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72"/>
+                </svg>
+              </div>
+              Pet Friendly
+            </div>
+            <div class="amenity-card has">
+              <div class="amenity-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                </svg>
+              </div>
+              Storage Unit
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Tab: Floor Plan ── -->
+        <div class="prop-tab-panel" id="tab-floorplan" role="tabpanel">
+          <p style="font-size:.9rem;color:#76706A;margin-bottom:1.5rem;line-height:1.7;">
+            The Meridian Penthouse is arranged across a single open floor plate of 3,002 sq ft, with an additional 800 sq ft private rooftop terrace accessible via a dedicated internal staircase and a glass-enclosed lobby.
+          </p>
+
+          <!-- Simulated floor plan using a structured image placeholder -->
+          <div style="background:#fff;border:1px solid #EEECE6;border-radius:16px;
+                      padding:2rem;margin-bottom:1.5rem;text-align:center;">
+            <img
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80"
+              alt="Floor plan — The Meridian Penthouse, 3,002 sq ft"
+              class="floorplan-img"
+              style="border-radius:10px;border:1px solid #EEECE6;max-height:400px;object-fit:cover;" />
+            <div class="floorplan-legend" style="margin-top:1.25rem;">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#0A1628;"></div>
+                Bedrooms (×4)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#C9A84C;"></div>
+                Bathrooms (×4.5)
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#76706A;"></div>
+                Living / Dining
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#9D9789;"></div>
+                Kitchen
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#EEECE6;border:1px solid #C4BFB1;"></div>
+                Terrace (800 sqft)
+              </div>
+            </div>
+          </div>
+
+          <!-- Room breakdown -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+                     color:#0A1628;margin-bottom:1rem;">Room Breakdown</h3>
+          <table class="prop-details-table">
+            <tbody>
+              <tr><td>Primary Suite</td><td>620 sq ft incl. walk-in wardrobe &amp; spa bath</td></tr>
+              <tr><td>Bedroom 2</td><td>280 sq ft, en-suite</td></tr>
+              <tr><td>Bedroom 3</td><td>265 sq ft, en-suite</td></tr>
+              <tr><td>Bedroom 4 / Study</td><td>220 sq ft</td></tr>
+              <tr><td>Great Room</td><td>1,240 sq ft open plan living &amp; dining</td></tr>
+              <tr><td>Kitchen</td><td>380 sq ft island kitchen</td></tr>
+              <tr><td>Wine Cellar</td><td>80 sq ft climate-controlled</td></tr>
+              <tr><td>Rooftop Terrace</td><td>800 sq ft (additional)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ── Tab: Neighbourhood ── -->
+        <div class="prop-tab-panel" id="tab-neighbourhood" role="tabpanel">
+
+          <!-- Map placeholder -->
+          <div class="neighbourhood-map-placeholder" aria-label="Neighbourhood map placeholder">
+            <div style="width:44px;height:44px;background:#0A1628;border-radius:50% 50% 50% 0;
+                        transform:rotate(-45deg);display:flex;align-items:center;
+                        justify-content:center;box-shadow:0 6px 20px rgba(10,22,40,.3);
+                        position:relative;z-index:1;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                   stroke="#C9A84C" stroke-width="2.5" style="transform:rotate(45deg);">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <p style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;
+                      color:#0A1628;position:relative;z-index:1;">Financial District, San Francisco</p>
+            <p style="font-size:.82rem;color:#76706A;position:relative;z-index:1;">
+              Interactive map powered by Google Maps / Leaflet.js
+            </p>
+          </div>
+
+          <!-- Walk / Transit / Bike scores -->
+          <div class="nbh-scores">
+            <div class="score-card">
+              <div class="score-value">99<span>/100</span></div>
+              <div class="score-label">Walk Score</div>
+              <div class="score-bar-wrap">
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" style="width:99%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="score-card">
+              <div class="score-value">100<span>/100</span></div>
+              <div class="score-label">Transit Score</div>
+              <div class="score-bar-wrap">
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" style="width:100%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="score-card">
+              <div class="score-value">72<span>/100</span></div>
+              <div class="score-label">Bike Score</div>
+              <div class="score-bar-wrap">
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" style="width:72%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nearby POIs -->
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;
+                     color:#0A1628;margin-bottom:1rem;">Nearby Points of Interest</h3>
+          <table class="prop-details-table" aria-label="Nearby amenities and distances">
+            <tbody>
+              <tr><td>Embarcadero BART Station</td><td>0.2 miles · 4 min walk</td></tr>
+              <tr><td>Ferry Building Marketplace</td><td>0.3 miles · 6 min walk</td></tr>
+              <tr><td>SFO International Airport</td><td>14 miles · 25 min by BART</td></tr>
+              <tr><td>Salesforce Park &amp; Transbay Transit</td><td>0.4 miles · 8 min walk</td></tr>
+              <tr><td>Michelin-Starred Restaurants</td><td>12 within 0.5 miles</td></tr>
+              <tr><td>San Francisco Museum of Modern Art</td><td>0.5 miles · 10 min walk</td></tr>
+              <tr><td>Top-Rated School (Avg.)</td><td>8 / 10 GreatSchools rating</td></tr>
+              <tr><td>Overall Safety Rating</td><td><span style="color:#2D7A4F;font-weight:600;">Above Average</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ── Similar Listings ── -->
+        <hr class="section-divider" />
+
+        <div class="reveal">
+          <div style="display:flex;align-items:center;justify-content:space-between;
+                      margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem;">
+            <div>
+              <span class="section-label">You May Also Like</span>
+              <h2 class="section-title" style="font-size:1.6rem;margin-top:.25rem;">
+                Similar <span>Properties</span>
+              </h2>
+            </div>
+            <a href="listings.html?type=Penthouse"
+               class="btn btn-secondary btn-sm">View All</a>
+          </div>
+
+          <div class="similar-grid">
+            <!-- Similar 1 -->
+            <a href="listings.html" class="sim-card reveal reveal-delay-1">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80"
+                   alt="Malibu Oceanfront Villa" loading="lazy" />
+              <div class="sim-card-body">
+                <div class="sim-price">$8,200,000</div>
+                <div class="sim-title">Malibu Oceanfront Villa</div>
+                <div class="sim-loc">Carbon Beach, Malibu, CA</div>
+                <div class="sim-stats">
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    6 Beds
+                  </div>
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12a8 8 0 0 0 16 0M4 12V8a4 4 0 0 1 8 0"/></svg>
+                    7 Baths
+                  </div>
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    5,000 sqft
+                  </div>
+                </div>
+              </div>
+            </a>
+            <!-- Similar 2 -->
+            <a href="listings.html" class="sim-card reveal reveal-delay-2">
+              <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=600&q=80"
+                   alt="Aspen Mountain Chalet" loading="lazy" />
+              <div class="sim-card-body">
+                <div class="sim-price">$3,400,000</div>
+                <div class="sim-title">Aspen Mountain Chalet</div>
+                <div class="sim-loc">Red Mountain, Aspen, CO</div>
+                <div class="sim-stats">
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    5 Beds
+                  </div>
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12a8 8 0 0 0 16 0M4 12V8a4 4 0 0 1 8 0"/></svg>
+                    5 Baths
+                  </div>
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    3,001 sqft
+                  </div>
+                </div>
+              </div>
+            </a>
+            <!-- Similar 3 -->
+            <a href="listings.html" class="sim-card reveal reveal-delay-3">
+              <img src="https://images.unsplash.com/photo-1598228723793-52759bba239c?w=600&q=80"
+                   alt="Sunridge Family Estate" loading="lazy" />
+              <div class="sim-card-body">
+                <div class="sim-price">$1,890,000</div>
+                <div class="sim-title">Sunridge Family Estate</div>
+                <div class="sim-loc">Crescent Park, Palo Alto, CA</div>
+                <div class="sim-stats">
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    5 Beds
+                  </div>
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12a8 8 0 0 0 16 0M4 12V8a4 4 0 0 1 8 0"/></svg>
+                    3.5 Baths
+                  </div>
+                  <div class="sim-stat">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    4,002 sqft
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /left column -->
+
+      <!-- ── RIGHT: Sticky Sidebar ── -->
+      <div class="prop-sidebar sticky-sidebar">
+
+        <!-- Agent card -->
+        <div class="sidebar-card">
+          <div class="agent-header">
+            <div class="agent-ava-wrap">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80"
+                   alt="Sophia Marchetti — Listing Agent"
+                   class="agent-ava" />
+              <div class="agent-online" title="Online now" aria-label="Agent is online"></div>
+            </div>
+            <div class="agent-name">Sophia Marchetti</div>
+            <div class="agent-title">Luxury Property Specialist · Luxe Estates</div>
+            <div class="agent-rating" aria-label="Agent rating 4.9 out of 5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#C9A84C" stroke="none">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              4.9 &nbsp;·&nbsp; 214 reviews
+            </div>
+          </div>
+
+          <div class="agent-body">
+            <div class="agent-stats-row" aria-label="Agent statistics">
+              <div class="agent-stat">
+                <div class="agent-stat-val">$420M+</div>
+                <div class="agent-stat-lbl">Career Sales</div>
+              </div>
+              <div class="agent-stat">
+                <div class="agent-stat-val">12 yrs</div>
+                <div class="agent-stat-lbl">Experience</div>
+              </div>
+              <div class="agent-stat">
+                <div class="agent-stat-val">98%</div>
+                <div class="agent-stat-lbl">Satisfaction</div>
+              </div>
+            </div>
+
+            <div class="agent-contact-btns">
+              <button class="agent-btn agent-btn-primary"
+                      onclick="document.getElementById('schedule-card').scrollIntoView({behavior:'smooth'})"
+                      aria-label="Schedule a viewing with Sophia Marchetti">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                Schedule a Viewing
+              </button>
+              <button class="agent-btn agent-btn-outline"
+                      onclick="document.getElementById('message-card').scrollIntoView({behavior:'smooth'})"
+                      aria-label="Send a message to Sophia Marchetti">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                Send a Message
+              </button>
+              <button class="agent-btn agent-btn-phone"
+                      onclick="window.location.href='tel:+14155550341'"
+                      aria-label="Call Sophia Marchetti">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-1.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                +1 (415) 555-0341
+              </button>
+            </div>
+
+            <p style="font-size:.73rem;color:#9D9789;text-align:center;
+                      margin-top:.9rem;line-height:1.55;">
+              CA DRE #02145892 &nbsp;·&nbsp; Luxe Estates Realty
+            </p>
+          </div>
+        </div>
+
+        <!-- Price breakdown card -->
+        <div class="sidebar-card">
+          <div class="price-box">
+            <h3>Price Estimate</h3>
+            <div class="price-row">
+              <span class="price-row-label">Asking Price</span>
+              <span class="price-row-value">$4,750,000</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row-label">Est. Down Payment (20%)</span>
+              <span class="price-row-value">$950,000</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row-label">Est. Mortgage / mo</span>
+              <span class="price-row-value gold">~$22,400</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row-label">HOA Fees / mo</span>
+              <span class="price-row-value">$3,200</span>
+            </div>
+            <div class="price-row">
+              <span class="price-row-label">Est. Property Tax / yr</span>
+              <span class="price-row-value">$58,400</span>
+            </div>
+            <div class="price-row" style="padding-top:.75rem;margin-top:.25rem;
+                 border-top:2px solid #EEECE6 !important;">
+              <span class="price-row-label" style="font-weight:700;color:#0A1628;">
+                Est. Monthly Total
+              </span>
+              <span class="price-row-value total">~$30,467</span>
+            </div>
+            <p style="font-size:.7rem;color:#C4BFB1;margin-top:.75rem;line-height:1.55;">
+              Mortgage estimated at 6.8% APR, 30-year fixed. For illustration only — consult your mortgage advisor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Schedule Viewing form -->
+        <div class="sidebar-card" id="schedule-card">
+          <div class="schedule-form">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px;color:#C9A84C;">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Schedule a Viewing
+            </h3>
+
+            <div class="form-group">
+              <label for="sv-name">Your Name</label>
+              <input id="sv-name" type="text" placeholder="Jane Smith" autocomplete="name" />
+            </div>
+            <div class="date-grid">
+              <div class="form-group">
+                <label for="sv-date">Preferred Date</label>
+                <input id="sv-date" type="date" />
+              </div>
+              <div class="form-group">
+                <label for="sv-time">Preferred Time</label>
+                <select id="sv-time">
+                  <option>Morning (9–12)</option>
+                  <option>Afternoon (12–5)</option>
+                  <option>Evening (5–7)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sv-type">Viewing Type</label>
+              <select id="sv-type">
+                <option>In-Person Private Tour</option>
+                <option>Virtual Video Tour</option>
+                <option>Open House Visit</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sv-msg">Message (optional)</label>
+              <textarea id="sv-msg"
+                        placeholder="Any specific areas you'd like to focus on?"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;"
+                    onclick="this.textContent='✓ Request Sent!';this.style.background='#2D7A4F';setTimeout(()=>{this.textContent='Schedule Viewing';this.style.background='';},3000);">
+              Schedule Viewing
+            </button>
+          </div>
+        </div>
+
+        <!-- Send Message form -->
+        <div class="sidebar-card" id="message-card">
+          <div class="schedule-form">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px;color:#C9A84C;">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Send a Message
+            </h3>
+            <div class="form-group">
+              <label for="sm-name">Your Name</label>
+              <input id="sm-name" type="text" placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label for="sm-email">Email Address</label>
+              <input id="sm-email" type="email" placeholder="jane@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="sm-phone">Phone (optional)</label>
+              <input id="sm-phone" type="tel" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="sm-msg">Your Message</label>
+              <textarea id="sm-msg" style="height:100px;"
+                        placeholder="I'm interested in The Meridian Penthouse. Could you please provide more information about…">I'm interested in The Meridian Penthouse. Could you please arrange a private viewing?</textarea>
+            </div>
+            <button type="button" class="btn btn-dark" style="width:100%;justify-content:center;"
+                    onclick="this.textContent='✓ Message Sent!';this.style.background='#2D7A4F';setTimeout(()=>{this.textContent='Send Message';this.style.background='';},3000);">
+              Send Message
+            </button>
+            <p style="font-size:.7rem;color:#C4BFB1;text-align:center;margin-top:.65rem;">
+              We respect your privacy. No spam, ever.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+
+    </div><!-- /property-layout -->
+  </div><!-- /container -->
+</main>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="margin-bottom:1.25rem;">
+          <div class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="logo-text">Luxe<span class="logo-dot">.</span>Estates</span>
+        </a>
+        <p class="footer-tagline">The premium destination for luxury real estate since 2019.</p>
+        <div class="social-links" style="margin-top:1.25rem;">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-nav-title">Properties</h3>
+        <ul class="footer-nav-list">
+          <li><a href="listings.html?status=For+Sale"  class="footer-nav-link">For Sale</a></li>
+          <li><a href="listings.html?status=For+Rent"  class="footer-nav-link">For Rent</a></li>
+          <li><a href="listings.html?type=Penthouse"   class="footer-nav-link">Luxury &amp; Penthouse</a></li>
+          <li><a href="listings.html?type=House"       class="footer-nav-link">Family Homes</a></li>
+          <li><a href="listings.html"                  class="footer-nav-link">New Listings</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-nav-title">Company</h3>
+        <ul class="footer-nav-list">
+          <li><a href="#" class="footer-nav-link">About Us</a></li>
+          <li><a href="#" class="footer-nav-link">Our Agents</a></li>
+          <li><a href="#" class="footer-nav-link">Blog</a></li>
+          <li><a href="#" class="footer-nav-link">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-nav-title">Account</h3>
+        <ul class="footer-nav-list">
+          <li><a href="dashboard.html"    class="footer-nav-link">My Dashboard</a></li>
+          <li><a href="dashboard.html"    class="footer-nav-link">Saved Listings</a></li>
+          <li><a href="agent-portal.html" class="footer-nav-link">Agent Portal</a></li>
+          <li><a href="admin.html"        class="footer-nav-link">Admin Panel</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Luxe Estates Realty, Inc. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ================================================================
+     AUTH MODAL
+================================================================ -->
+<div class="modal-overlay auth-modal-overlay" id="auth-modal-overlay"
+     role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="auth-modal-title">Welcome Back</h2>
+      <button class="modal-close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Sign In</button>
+        <button class="auth-tab" data-tab="register" role="tab" aria-selected="false">Create Account</button>
+      </div>
+      <div id="login-panel">
+        <form id="login-form" novalidate>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-control" id="login-email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-control" id="login-password" type="password" placeholder="Your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Sign In</button>
+          <div style="margin-top:1rem;padding:.85rem;background:#F8F6F1;border-radius:10px;font-size:.77rem;color:#76706A;line-height:1.75;">
+            <strong style="color:#0A1628;">Demo:</strong> jamie@example.com / buyer123
+          </div>
+        </form>
+      </div>
+      <div id="register-panel" style="display:none;">
+        <form id="register-form" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="reg-first-name">First Name</label>
+              <input class="form-control" id="reg-first-name" type="text" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-last-name">Last Name</label>
+              <input class="form-control" id="reg-last-name" type="text" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-control" id="reg-email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group" style="margin-bottom:1.5rem;">
+            <label class="form-label" for="reg-password">Password</label>
+            <input class="form-control" id="reg-password" type="password" placeholder="Min. 6 characters" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<!-- ================================================================
+     LIGHTBOX
+================================================================ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close gallery">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <button class="lb-prev" onclick="lbMove(-1)" aria-label="Previous photo">&#8249;</button>
+  <img id="lb-img" src="" alt="Property gallery photo" />
+  <button class="lb-next" onclick="lbMove(1)" aria-label="Next photo">&#8250;</button>
+  <div class="lb-counter" id="lb-counter" aria-live="polite"></div>
+</div>
+
+<!-- ================================================================
+     SCRIPTS
+================================================================ -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* ── Gallery images ── */
+const GALLERY_IMAGES = [
+  { src: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400&q=85', alt: 'Living room with panoramic Bay views' },
+  { src: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=85',   alt: 'Open-plan living and dining' },
+  { src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=85', alt: 'Master suite with spa bath' },
+  { src: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=85', alt: "Chef's kitchen with marble island" },
+  { src: 'https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1200&q=85', alt: 'Private rooftop terrace' },
+];
+let lbIndex = 0;
+
+function openLightbox(idx) {
+  lbIndex = idx;
+  const lb = document.getElementById('lightbox');
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lbShow();
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbMove(dir) {
+  lbIndex = (lbIndex + dir + GALLERY_IMAGES.length) % GALLERY_IMAGES.length;
+  lbShow();
+}
+function lbShow() {
+  const img = document.getElementById('lb-img');
+  const ctr = document.getElementById('lb-counter');
+  img.style.opacity = '0';
+  img.style.transition = 'opacity .2s';
+  setTimeout(() => {
+    img.src = GALLERY_IMAGES[lbIndex].src;
+    img.alt = GALLERY_IMAGES[lbIndex].alt;
+    img.style.opacity = '1';
+  }, 160);
+  if (ctr) ctr.textContent = (lbIndex + 1) + ' / ' + GALLERY_IMAGES.length;
+}
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'ArrowRight') lbMove(1);
+  if (e.key === 'ArrowLeft')  lbMove(-1);
+  if (e.key === 'Escape')     closeLightbox();
+});
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+/* ── Tab switching ── */
+(function () {
+  const tabs   = document.querySelectorAll('.prop-tab-btn');
+  const panels = document.querySelectorAll('.prop-tab-panel');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      tabs.forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === target);
+        b.setAttribute('aria-selected', b.dataset.tab === target);
+      });
+
+      panels.forEach(p => {
+        const show = p.id === 'tab-' + target;
+        p.classList.toggle('active', show);
+        if (show) {
+          // Trigger reveal animations inside newly shown panel
+          p.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
+            requestAnimationFrame(() => el.classList.add('revealed'));
+          });
+        }
+      });
+    });
+  });
+})();
+
+/* ── Scroll reveal ── */
+(function () {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed'));
+    return;
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
+
+/* ── Header scroll ── */
+(function () {
+  const header = document.querySelector('header');
+  if (!header) return;
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('site-header--scrolled', window.scrollY > 10);
+  }, { passive: true });
+})();
+
+/* ── Auth modal ── */
+(function () {
+  const overlay = document.getElementById('auth-modal-overlay');
+  const closeBtn = overlay?.querySelector('.modal-close');
+  const loginTab = overlay?.querySelector('[data-tab="login"]');
+  const regTab   = overlay?.querySelector('[data-tab="register"]');
+  const lPanel   = document.getElementById('login-panel');
+  const rPanel   = document.getElementById('register-panel');
+  const title    = document.getElementById('auth-modal-title');
+
+  function openModal(mode) {
+    overlay?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    switchTab(mode || 'login');
+  }
+  function closeModal() {
+    overlay?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function switchTab(mode) {
+    const isLogin = mode !== 'register';
+    loginTab?.classList.toggle('active', isLogin);
+    regTab?.classList.toggle('active', !isLogin);
+    if (lPanel) lPanel.style.display = isLogin ? '' : 'none';
+    if (rPanel) rPanel.style.display = isLogin ? 'none' : '';
+    if (title)  title.textContent    = isLogin ? 'Welcome Back' : 'Create Account';
+  }
+
+  closeBtn?.addEventListener('click', closeModal);
+  overlay?.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  loginTab?.addEventListener('click', () => switchTab('login'));
+  regTab?.addEventListener('click',   () => switchTab('register'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (overlay?.classList.contains('open')) closeModal();
+      else closeLightbox();
+    }
+  });
+  document.querySelectorAll('[data-auth-trigger]').forEach(btn => {
+    btn.addEventListener('click', e => { e.preventDefault(); openModal(btn.dataset.authTrigger); });
+  });
+})();
+
+/* ── Hamburger ── */
+(function () {
+  const btn = document.getElementById('hamburger-btn');
+  const nav = document.getElementById('mobile-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+})();
+</script>
+
+</body>
+</html>
